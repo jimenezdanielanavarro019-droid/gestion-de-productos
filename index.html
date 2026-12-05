@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <title>Gestión de productos</title>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Menú principal -->
+    <nav aria-label="Menú principal">
+        <details>
+            <summary>Archivo</summary>
+            <button type="button" data-accion="nuevo">Nuevo</button>
+            <button type="button" data-accion="guardar">Guardar</button>
+        </details>
+
+        <details>
+            <summary>Ayuda</summary>
+            <button type="button" data-accion="ayuda">Acerca de</button>
+        </details>
+    </nav>
+
+    <!-- Herramientas -->
+    <div class="herramientas" aria-label="Accesos rápidos">
+        <button type="button" data-accion="nuevo">Nuevo</button>
+        <button type="button" data-accion="guardar">Guardar</button>
+        <button type="button" data-accion="ayuda">Ayuda</button>
+    </div>
+
+    <!-- Formulario -->
+    <form id="producto">
+
+        <h2>Registro de productos</h2>
+
+        <label for="nombre">Nombre del producto</label>
+        <input id="nombre" name="nombre" required>
+
+        <label for="precio">Precio</label>
+        <input id="precio" name="precio" type="number" min="1" required>
+
+        <!-- Controles del ejemplo 2 -->
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">Seleccione...</option>
+            <option value="accesorios">Accesorios</option>
+        </select>
+
+        <fieldset>
+            <legend>Tipo</legend>
+
+            <label>
+                <input type="radio" name="tipo" value="fisico" required>
+                Físico
+            </label>
+
+            <label>
+                <input type="radio" name="tipo" value="digital">
+                Digital
+            </label>
+        </fieldset>
+
+        <label>
+            <input type="checkbox" name="activo" value="si">
+            Activo
+        </label>
+
+        <label for="detalle">Descripción</label>
+        <textarea id="detalle" name="detalle"></textarea>
+
+        <button type="submit">Guardar</button>
+
+    </form>
+
+    <!-- Botón para limpiar -->
+    <div class="limpieza">
+        <button type="button" id="limpiar">Limpiar</button>
+    </div>
+
+    <!-- Diálogo de confirmación -->
+    <dialog id="confirmacion" aria-labelledby="titulo">
+
+        <h2 id="titulo">Confirmar acción</h2>
+
+        <p>¿Desea limpiar el formulario?</p>
+
+        <form method="dialog">
+            <button value="cancelar">Cancelar</button>
+            <button value="confirmar">Confirmar</button>
+        </form>
+
+    </dialog>
+
+    <!-- Mensajes de estado -->
+    <p id="estado" role="status" aria-live="polite"></p>
+
+</body>
+</html>
